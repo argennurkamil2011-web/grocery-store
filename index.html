@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportZone - Спортивные товары</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">S</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-900">SportZone</h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Главная</a>
+                    <a href="#products" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Товары</a>
+                    <a href="#categories" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Категории</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Контакты</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 text-gray-700 hover:text-blue-600 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0V19a2 2 0 002 2h7a2 2 0 002-2v-0"></path>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <h2 class="text-5xl font-bold mb-6">Лучшие спортивные товары</h2>
+                    <p class="text-xl mb-8 opacity-90">Качественная экипировка для достижения ваших спортивных целей</p>
+                    <button class="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-colors shadow-lg">
+                        Посмотреть товары
+                    </button>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="500" height="400" viewBox="0 0 500 400" class="w-full max-w-lg">
+                        <!-- Background gradient circles -->
+                        <defs>
+                            <radialGradient id="bgGradient" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" style="stop-color:rgba(255,255,255,0.2);stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:rgba(255,255,255,0.05);stop-opacity:1" />
+                            </radialGradient>
+                            <linearGradient id="muscleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#FFE4B5;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#DEB887;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        
+                        <circle cx="250" cy="200" r="180" fill="url(#bgGradient)" />
+                        <circle cx="250" cy="200" r="140" fill="rgba(255,255,255,0.1)" />
+                        
+                        <!-- Athletic figure in action pose -->
+                        <g transform="translate(250,200)">
+                            <!-- Head with athletic headband -->
+                            <circle cx="0" cy="-80" r="25" fill="url(#muscleGradient)" />
+                            <rect x="-20" y="-85" width="40" height="8" rx="4" fill="#E74C3C" />
+                            <circle cx="-8" cy="-75" r="2" fill="#2C3E50" />
+                            <circle cx="8" cy="-75" r="2" fill="#2C3E50" />
+                            <path d="M-8 -65 Q0 -60 8 -65" stroke="#8B4513" stroke-width="2" fill="none" />
+                            
+                            <!-- Muscular torso -->
+                            <ellipse cx="0" cy="-35" rx="22" ry="35" fill="#4A90E2" />
+                            <ellipse cx="0" cy="-35" rx="18" ry="30" fill="#5BA3F5" />
+                            
+                            <!-- Muscular arms in dynamic pose -->
+                            <!-- Left arm (flexed) -->
+                            <g transform="rotate(-30)">
+                                <ellipse cx="-35" cy="-45" rx="8" ry="20" fill="url(#muscleGradient)" />
+                                <ellipse cx="-45" cy="-25" rx="10" ry="18" fill="url(#muscleGradient)" />
+                                <circle cx="-45" cy="-8" r="8" fill="url(#muscleGradient)" />
+                            </g>
+                            
+                            <!-- Right arm (extended with dumbbell) -->
+                            <g transform="rotate(20)">
+                                <ellipse cx="35" cy="-40" rx="8" ry="22" fill="url(#muscleGradient)" />
+                                <ellipse cx="50" cy="-18" rx="9" ry="20" fill="url(#muscleGradient)" />
+                                <circle cx="50" cy="2" r="8" fill="url(#muscleGradient)" />
+                                
+                                <!-- Heavy dumbbell -->
+                                <g transform="translate(58,2)">
+                                    <rect x="-20" y="-3" width="40" height="6" rx="3" fill="#2C3E50" />
+                                    <circle cx="-20" cy="0" r="10" fill="#34495E" />
+                                    <circle cx="20" cy="0" r="10" fill="#34495E" />
+                                    <circle cx="-20" cy="0" r="7" fill="#5D6D7E" />
+                                    <circle cx="20" cy="0" r="7" fill="#5D6D7E" />
+                                </g>
+                            </g>
+                            
+                            <!-- Athletic shorts -->
+                            <rect x="-18" y="0" width="36" height="25" rx="8" fill="#2C3E50" />
+                            <rect x="-15" y="3" width="30" height="3" fill="#E74C3C" />
+                            
+                            <!-- Muscular legs in running stance -->
+                            <ellipse cx="-10" cy="35" rx="9" ry="25" fill="url(#muscleGradient)" />
+                            <ellipse cx="12" cy="40" rx="9" ry="30" fill="url(#muscleGradient)" />
+                            
+                            <!-- Athletic shoes -->
+                            <g transform="translate(-10,60)">
+                                <ellipse cx="0" cy="0" rx="15" ry="8" fill="#E74C3C" />
+                                <ellipse cx="-3" cy="-2" rx="10" ry="5" fill="#C0392B" />
+                                <rect x="-12" y="-6" width="20" height="2" rx="1" fill="#FFFFFF" />
+                            </g>
+                            
+                            <g transform="translate(12,65)">
+                                <ellipse cx="0" cy="0" rx="15" ry="8" fill="#E74C3C" />
+                                <ellipse cx="-3" cy="-2" rx="10" ry="5" fill="#C0392B" />
+                                <rect x="-12" y="-6" width="20" height="2" rx="1" fill="#FFFFFF" />
+                            </g>
+                            
+                            <!-- Sweat drops for realism -->
+                            <circle cx="15" cy="-70" r="2" fill="#87CEEB" opacity="0.7">
+                                <animate attributeName="cy" values="-70;-50;-70" dur="2s" repeatCount="indefinite" />
+                            </circle>
+                            <circle cx="-12" cy="-65" r="1.5" fill="#87CEEB" opacity="0.6">
+                                <animate attributeName="cy" values="-65;-45;-65" dur="2.5s" repeatCount="indefinite" />
+                            </circle>
+                        </g>
+                        
+                        <!-- Professional sports equipment floating around -->
+                        <g opacity="0.9">
+                            <!-- Professional barbell -->
+                            <g transform="translate(80,120)">
+                                <rect x="-30" y="-3" width="60" height="6" rx="3" fill="#2C3E50" />
+                                <rect x="-35" y="-8" width="10" height="16" rx="2" fill="#34495E" />
+                                <rect x="25" y="-8" width="10" height="16" rx="2" fill="#34495E" />
+                                <circle cx="-30" cy="0" r="12" fill="#5D6D7E" />
+                                <circle cx="30" cy="0" r="12" fill="#5D6D7E" />
+                                <animateTransform attributeName="transform" type="rotate" values="0 80 120;10 80 120;0 80 120" dur="4s" repeatCount="indefinite" />
+                            </g>
+                            
+                            <!-- Premium basketball -->
+                            <g transform="translate(400,140)">
+                                <circle cx="0" cy="0" r="22" fill="#E67E22" />
+                                <path d="M-22 0 Q0 -15 22 0" stroke="#D35400" stroke-width="2" fill="none" />
+                                <path d="M-22 0 Q0 15 22 0" stroke="#D35400" stroke-width="2" fill="none" />
+                                <line x1="0" y1="-22" x2="0" y2="22" stroke="#D35400" stroke-width="2" />
+                                <path d="M-15 -15 Q0 -22 15 -15" stroke="#D35400" stroke-width="1.5" fill="none" />
+                                <path d="M-15 15 Q0 22 15 15" stroke="#D35400" stroke-width="1.5" fill="none" />
+                                <animateTransform attributeName="transform" type="rotate" values="0 400 140;360 400 140" dur="6s" repeatCount="indefinite" />
+                            </g>
+                            
+                            <!-- Professional soccer ball -->
+                            <g transform="translate(100,300)">
+                                <circle cx="0" cy="0" r="20" fill="#FFFFFF" stroke="#2C3E50" stroke-width="2" />
+                                <polygon points="0,-15 -13,-5 -8,12 8,12 13,-5" fill="#2C3E50" />
+                                <polygon points="-13,-5 -20,3 -15,15 -8,12" fill="#2C3E50" />
+                                <polygon points="13,-5 20,3 15,15 8,12" fill="#2C3E50" />
+                                <animateTransform attributeName="transform" type="rotate" values="0 100 300;-360 100 300" dur="8s" repeatCount="indefinite" />
+                            </g>
+                            
+                            <!-- Premium running shoe -->
+                            <g transform="translate(380,280)">
+                                <ellipse cx="0" cy="0" rx="25" ry="12" fill="#3498DB" />
+                                <ellipse cx="-5" cy="-4" rx="18" ry="8" fill="#2980B9" />
+                                <rect x="-20" y="-10" width="30" height="3" rx="1.5" fill="#FFFFFF" />
+                                <circle cx="15" cy="-2" r="3" fill="#E74C3C" />
+                                <path d="M-20 -2 Q-10 -8 10 -2" stroke="#FFFFFF" stroke-width="2" fill="none" />
+                                <animate attributeName="transform" values="translate(380,280);translate(370,270);translate(380,280)" dur="3s" repeatCount="indefinite" />
+                            </g>
+                            
+                            <!-- Kettlebell -->
+                            <g transform="translate(420,80)">
+                                <circle cx="0" cy="5" r="15" fill="#2C3E50" />
+                                <rect x="-3" y="-15" width="6" height="20" rx="3" fill="#34495E" />
+                                <rect x="-8" y="-18" width="16" height="6" rx="3" fill="#34495E" />
+                                <animateTransform attributeName="transform" type="rotate" values="0 420 80;-15 420 80;0 420 80" dur="3s" repeatCount="indefinite" />
+                            </g>
+                            
+                            <!-- Protein shaker -->
+                            <g transform="translate(60,80)">
+                                <rect x="-8" y="-20" width="16" height="35" rx="8" fill="#E74C3C" />
+                                <rect x="-6" y="-15" width="12" height="25" rx="6" fill="#C0392B" />
+                                <rect x="-10" y="-25" width="20" height="8" rx="4" fill="#2C3E50" />
+                                <circle cx="0" cy="-21" r="2" fill="#FFFFFF" />
+                                <animate attributeName="transform" values="translate(60,80);translate(65,75);translate(60,80)" dur="2s" repeatCount="indefinite" />
+                            </g>
+                        </g>
+                        
+                        <!-- Energy/power effects -->
+                        <g opacity="0.7">
+                            <circle cx="100" cy="100" r="4" fill="#FFD700">
+                                <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite" />
+                                <animate attributeName="r" values="2;6;2" dur="1.5s" repeatCount="indefinite" />
+                            </circle>
+                            <circle cx="400" cy="320" r="3" fill="#FF6B6B">
+                                <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" repeatCount="indefinite" />
+                                <animate attributeName="r" values="1;5;1" dur="2s" repeatCount="indefinite" />
+                            </circle>
+                            <circle cx="80" cy="320" r="5" fill="#4ECDC4">
+                                <animate attributeName="opacity" values="0.4;1;0.4" dur="2.5s" repeatCount="indefinite" />
+                                <animate attributeName="r" values="3;7;3" dur="2.5s" repeatCount="indefinite" />
+                            </circle>
+                            <circle cx="420" cy="120" r="2" fill="#95E1D3">
+                                <animate attributeName="opacity" values="0.5;1;0.5" dur="1.8s" repeatCount="indefinite" />
+                                <animate attributeName="r" values="1;4;1" dur="1.8s" repeatCount="indefinite" />
+                            </circle>
+                        </g>
+                        
+                        <!-- Motion lines for dynamic effect -->
+                        <g opacity="0.6">
+                            <path d="M180 150 Q200 140 220 150" stroke="#FFFFFF" stroke-width="3" fill="none">
+                                <animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite" />
+                            </path>
+                            <path d="M170 180 Q190 170 210 180" stroke="#FFFFFF" stroke-width="2" fill="none">
+                                <animate attributeName="opacity" values="0;0.8;0" dur="1.2s" repeatCount="indefinite" />
+                            </path>
+                            <path d="M190 220 Q210 210 230 220" stroke="#FFFFFF" stroke-width="2" fill="none">
+                                <animate attributeName="opacity" values="0;0.6;0" dur="1.4s" repeatCount="indefinite" />
+                            </path>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-3xl font-bold text-center text-gray-900 mb-12">Категории товаров</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg card-hover cursor-pointer" onclick="filterProducts('fitness')">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg width="32" height="32" viewBox="0 0 50 50">
+                            <rect x="5" y="22" width="40" height="6" rx="3" fill="#3182CE"/>
+                            <circle cx="8" cy="25" r="6" fill="#2B6CB0"/>
+                            <circle cx="42" cy="25" r="6" fill="#2B6CB0"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900 mb-2">Фитнес</h4>
+                    <p class="text-gray-600">Тренажеры и оборудование</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg card-hover cursor-pointer" onclick="filterProducts('running')">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg width="32" height="32" viewBox="0 0 50 50">
+                            <path d="M10 30 Q15 25 25 27 Q35 30 40 25 L42 32 Q35 35 25 32 Q15 35 8 32 Z" fill="#38A169"/>
+                            <path d="M12 27 Q17 22 27 25 Q37 27 42 22" stroke="#2F855A" stroke-width="1.5" fill="none"/>
+                            <ellipse cx="20" cy="28" rx="3" ry="1" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900 mb-2">Бег</h4>
+                    <p class="text-gray-600">Кроссовки и аксессуары</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg card-hover cursor-pointer" onclick="filterProducts('team')">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg width="32" height="32" viewBox="0 0 50 50">
+                            <circle cx="25" cy="25" r="15" fill="#FFFFFF" stroke="#2D3748" stroke-width="1.5"/>
+                            <path d="M15 17 Q25 12 35 17 Q25 22 15 17" fill="#2D3748"/>
+                            <path d="M15 33 Q25 38 35 33 Q25 28 15 33" fill="#2D3748"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900 mb-2">Командные виды</h4>
+                    <p class="text-gray-600">Мячи и экипировка</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg card-hover cursor-pointer" onclick="filterProducts('outdoor')">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg width="32" height="32" viewBox="0 0 50 50">
+                            <path d="M15 35 L25 15 L35 35 Z" fill="#805AD5"/>
+                            <path d="M18 32 L25 18 L32 32 Z" fill="#9F7AEA"/>
+                            <path d="M10 38 Q25 10 40 38" stroke="#6B46C1" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900 mb-2">Активный отдых</h4>
+                    <p class="text-gray-600">Туризм и кемпинг</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-900">Популярные товары</h3>
+                <div class="flex space-x-2">
+                    <button onclick="filterProducts('all')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors filter-btn active">Все</button>
+                    <button onclick="filterProducts('fitness')" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors filter-btn">Фитнес</button>
+                    <button onclick="filterProducts('running')" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors filter-btn">Бег</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="products-grid">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-3xl font-bold mb-6">Свяжитесь с нами</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>г. Москва, ул. Спортивная, д. 15</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                            <span>+7 (495) 123-45-67</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            <span>info@sportzone.ru</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">Часы работы</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p>Пн-Пт: 9:00 - 21:00</p>
+                        <p>Сб-Вс: 10:00 - 20:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2024 SportZone. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: 'Гантели 10кг', price: 2500, category: 'fitness', image: '🏋️' },
+            { id: 2, name: 'Кроссовки Nike', price: 8500, category: 'running', image: '👟' },
+            { id: 3, name: 'Футбольный мяч', price: 1200, category: 'team', image: '⚽' },
+            { id: 4, name: 'Рюкзак туристический', price: 4500, category: 'outdoor', image: '🎒' },
+            { id: 5, name: 'Коврик для йоги', price: 1800, category: 'fitness', image: '🧘' },
+            { id: 6, name: 'Беговые кроссовки Adidas', price: 7200, category: 'running', image: '👟' },
+            { id: 7, name: 'Баскетбольный мяч', price: 1500, category: 'team', image: '🏀' },
+            { id: 8, name: 'Палатка 2-местная', price: 6800, category: 'outdoor', image: '⛺' },
+            { id: 9, name: 'Штанга олимпийская', price: 15000, category: 'fitness', image: '🏋️' },
+            { id: 10, name: 'Эспандер резиновый', price: 800, category: 'fitness', image: '💪' },
+            { id: 11, name: 'Скакалка профессиональная', price: 1200, category: 'fitness', image: '🪢' },
+            { id: 12, name: 'Кроссовки Puma', price: 6500, category: 'running', image: '👟' },
+            { id: 13, name: 'Спортивные часы Garmin', price: 25000, category: 'running', image: '⌚' },
+            { id: 14, name: 'Бутылка для воды', price: 600, category: 'running', image: '🍼' },
+            { id: 15, name: 'Волейбольный мяч', price: 1800, category: 'team', image: '🏐' },
+            { id: 16, name: 'Теннисная ракетка', price: 4200, category: 'team', image: '🎾' },
+            { id: 17, name: 'Хоккейная клюшка', price: 3500, category: 'team', image: '🏒' },
+            { id: 18, name: 'Спальный мешок', price: 3200, category: 'outdoor', image: '🛌' },
+            { id: 19, name: 'Компас туристический', price: 1500, category: 'outdoor', image: '🧭' },
+            { id: 20, name: 'Фонарь налобный', price: 2200, category: 'outdoor', image: '🔦' }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        function getProductSVG(category, id) {
+            const svgs = {
+                fitness: {
+                    1: `<svg width="80" height="80" viewBox="0 0 100 100"><rect x="10" y="45" width="80" height="10" rx="5" fill="#4A5568"/><circle cx="15" cy="50" r="12" fill="#2D3748"/><circle cx="85" cy="50" r="12" fill="#2D3748"/></svg>`, // Гантели
+                    5: `<svg width="80" height="80" viewBox="0 0 100 100"><rect x="20" y="20" width="60" height="60" rx="8" fill="#805AD5"/><rect x="25" y="25" width="50" height="50" rx="4" fill="#9F7AEA"/></svg>`, // Коврик
+                    9: `<svg width="80" height="80" viewBox="0 0 100 100"><rect x="15" y="45" width="70" height="10" rx="5" fill="#2D3748"/><rect x="10" y="40" width="15" height="20" rx="3" fill="#4A5568"/><rect x="75" y="40" width="15" height="20" rx="3" fill="#4A5568"/></svg>`, // Штанга
+                    10: `<svg width="80" height="80" viewBox="0 0 100 100"><ellipse cx="50" cy="30" rx="25" ry="15" fill="#E53E3E"/><path d="M25 30 Q50 60 75 30" stroke="#C53030" stroke-width="3" fill="none"/></svg>`, // Эспандер
+                    11: `<svg width="80" height="80" viewBox="0 0 100 100"><path d="M20 50 Q50 20 80 50 Q50 80 20 50" stroke="#2B6CB0" stroke-width="4" fill="none"/><circle cx="20" cy="50" r="6" fill="#2B6CB0"/><circle cx="80" cy="50" r="6" fill="#2B6CB0"/></svg>` // Скакалка
+                },
+                running: {
+                    2: `<svg width="80" height="80" viewBox="0 0 100 100"><path d="M20 60 Q30 50 50 55 Q70 60 80 50 L85 65 Q70 70 50 65 Q30 70 15 65 Z" fill="#3182CE"/><path d="M25 55 Q35 45 55 50 Q75 55 85 45" stroke="#2B6CB0" stroke-width="2" fill="none"/></svg>`, // Кроссовки Nike
+                    6: `<svg width="80" height="80" viewBox="0 0 100 100"><path d="M20 60 Q30 50 50 55 Q70 60 80 50 L85 65 Q70 70 50 65 Q30 70 15 65 Z" fill="#38A169"/><path d="M25 55 Q35 45 55 50 Q75 55 85 45" stroke="#2F855A" stroke-width="2" fill="none"/></svg>`, // Кроссовки Adidas
+                    12: `<svg width="80" height="80" viewBox="0 0 100 100"><path d="M20 60 Q30 50 50 55 Q70 60 80 50 L85 65 Q70 70 50 65 Q30 70 15 65 Z" fill="#E53E3E"/><path d="M25 55 Q35 45 55 50 Q75 55 85 45" stroke="#C53030" stroke-width="2" fill="none"/></svg>`, // Кроссовки Puma
+                    13: `<svg width="80" height="80" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#2D3748"/><circle cx="50" cy="50" r="25" fill="#4A5568"/><rect x="45" y="25" width="10" height="15" fill="#E2E8F0"/></svg>`, // Часы
+                    14: `<svg width="80" height="80" viewBox="0 0 100 100"><rect x="35" y="20" width="30" height="60" rx="15" fill="#3182CE"/><rect x="40" y="15" width="20" height="10" rx="5" fill="#2B6CB0"/></svg>` // Бутылка
+                },
+                team: {
+                    3: `<svg width="80" height="80" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#FFFFFF" stroke="#2D3748" stroke-width="2"/><path d="M30 35 Q50 25 70 35 Q50 45 30 35" fill="#2D3748"/><path d="M30 65 Q50 75 70 65 Q50 55 30 65" fill="#2D3748"/></svg>`, // Футбольный мяч
+                    7: `<svg width="80" height="80" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#E67E22"/><path d="M20 50 Q50 30 80 50" stroke="#D35400" stroke-width="2" fill="none"/><path d="M20 50 Q50 70 80 50" stroke="#D35400" stroke-width="2" fill="none"/><line x1="50" y1="20" x2="50" y2="80" stroke="#D35400" stroke-width="2"/></svg>`, // Баскетбольный мяч
+                    15: `<svg width="80" height="80" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#FBBF24" stroke="#F59E0B" stroke-width="2"/><path d="M30 35 Q50 25 70 35" stroke="#F59E0B" stroke-width="2" fill="none"/><path d="M30 65 Q50 75 70 65" stroke="#F59E0B" stroke-width="2" fill="none"/></svg>`, // Волейбольный мяч
+                    16: `<svg width="80" height="80" viewBox="0 0 100 100"><ellipse cx="40" cy="40" rx="20" ry="25" fill="none" stroke="#8B4513" stroke-width="3"/><rect x="38" y="65" width="4" height="25" fill="#8B4513"/><circle cx="70" cy="30" r="8" fill="#FBBF24"/></svg>`, // Теннисная ракетка
+                    17: `<svg width="80" height="80" viewBox="0 0 100 100"><rect x="45" y="20" width="10" height="60" fill="#8B4513"/><path d="M30 15 Q50 10 70 15 L65 25 Q50 20 35 25 Z" fill="#2D3748"/></svg>` // Хоккейная клюшка
+                },
+                outdoor: {
+                    4: `<svg width="80" height="80" viewBox="0 0 100 100"><path d="M30 70 L50 30 L70 70 Z" fill="#2D3748"/><path d="M35 65 L50 35 L65 65 Z" fill="#4A5568"/><rect x="48" y="70" width="4" height="15" fill="#8B4513"/></svg>`, // Рюкзак
+                    8: `<svg width="80" height="80" viewBox="0 0 100 100"><path d="M20 60 Q50 20 80 60 L75 70 Q50 30 25 70 Z" fill="#38A169"/><rect x="45" y="70" width="10" height="15" fill="#8B4513"/></svg>`, // Палатка
+                    18: `<svg width="80" height="80" viewBox="0 0 100 100"><rect x="20" y="40" width="60" height="30" rx="15" fill="#E53E3E"/><rect x="25" y="45" width="50" height="20" rx="10" fill="#C53030"/></svg>`, // Спальный мешок
+                    19: `<svg width="80" height="80" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#F7FAFC" stroke="#2D3748" stroke-width="3"/><path d="M50 25 L55 45 L50 50 L45 45 Z" fill="#E53E3E"/><text x="50" y="70" text-anchor="middle" font-size="12" fill="#2D3748">N</text></svg>`, // Компас
+                    20: `<svg width="80" height="80" viewBox="0 0 100 100"><rect x="40" y="30" width="20" height="40" rx="10" fill="#2D3748"/><circle cx="50" cy="25" r="8" fill="#FBBF24"/><path d="M42 25 L58 35" stroke="#F59E0B" stroke-width="2"/></svg>` // Фонарь
+                }
+            };
+            
+            return svgs[category] && svgs[category][id] ? svgs[category][id] : `<div class="w-20 h-20 bg-gray-300 rounded-lg flex items-center justify-center"><span class="text-gray-600">IMG</span></div>`;
+        }
+
+        function renderProducts(productsToShow = products) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = productsToShow.map(product => `
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-lg card-hover product-card" data-category="${product.category}">
+                    <div class="h-48 bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center">
+                        ${getProductSVG(product.category, product.id)}
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-semibold text-gray-900 mb-2">${product.name}</h4>
+                        <p class="text-2xl font-bold text-blue-600 mb-4">${product.price.toLocaleString()} ₽</p>
+                        <button onclick="addToCart(${product.id})" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-blue-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            event.target.classList.add('active', 'bg-blue-600', 'text-white');
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            
+            // Filter products
+            const filteredProducts = category === 'all' ? products : products.filter(p => p.category === category);
+            renderProducts(filteredProducts);
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            updateCartCount();
+            
+            // Show feedback
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = 'Добавлено!';
+            button.classList.add('bg-green-600');
+            button.classList.remove('bg-blue-600');
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.classList.remove('bg-green-600');
+                button.classList.add('bg-blue-600');
+            }, 1000);
+        }
+
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+
+        // Initialize
+        renderProducts();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97fd56a77391c527',t:'MTc1Nzk5Mzk4NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
